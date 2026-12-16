@@ -352,6 +352,15 @@ export function treatOutfit(): Outfit {
     if (!outfit.equip(piece))
       abort(`Could not equip all pieces of treat outfit: aborted on ${piece}`);
   }
+  /*
+   * Freecandy optimises for value from gear when fighting. It does this by equipping a cheap, 1 piece
+   * hat outfit (e.g. mummy outfit, wolfman mask), then leaving everything else for gear.
+   *
+   * If we take this hat into a non-combat, then it gets eaten by KoL. We don't want that (KoLmafia doesn't
+   * notice the hat is gone, meaning freecandy crashes in the next fight), so we take off the headgear if it's
+   * not part of our treat outfit.
+   */
+  outfit.equip($item.none, $slot`hat`);
 
   outfit.equip($familiar`Trick-or-Treating Tot`);
   return outfit;
